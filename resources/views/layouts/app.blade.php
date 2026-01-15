@@ -47,17 +47,6 @@
             <main class="mx-auto w-full max-w-[1280px] flex-1 grow space-y-6 p-6">
                 @yield('content')
             </main>
-
-            <!-- Footer -->
-            <footer class="mx-auto w-full max-w-[1280px] px-6 py-3.5 text-sm">
-                <div class="flex items-center justify-between gap-3 max-lg:flex-col">
-                    <p class="text-base-content text-center">
-                        &copy;{{ date('Y') }}
-                        <a href="https://flyonui.com/" class="text-primary">FlyonUI</a>
-                        , Made With ❤️ for a better web.
-                    </p>
-                </div>
-            </footer>
         </div>
     </div>
 

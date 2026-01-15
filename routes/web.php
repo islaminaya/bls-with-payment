@@ -1,7 +1,9 @@
 <?php
 
-use App\Http\Controllers\UserController;
+use App\Models\Candidate;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\CandidateController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,6 +15,7 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     Route::resource('users', UserController::class);
+    Route::resource('candidates', CandidateController::class);
 });
 
 require __DIR__.'/auth.php';
