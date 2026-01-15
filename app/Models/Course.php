@@ -17,6 +17,13 @@ class Course extends Model
         'instructor',
     ];
 
+    public function casts()
+    {
+        return [
+            'date' => 'datetime',
+        ];
+    }
+
     public function candidates(): BelongsToMany
     {
         return $this->belongsToMany(Candidate::class)

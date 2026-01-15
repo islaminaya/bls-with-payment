@@ -79,13 +79,6 @@
 
                 </div>
             </div>
-            <div class="flex items-center gap-3 pt-2">
-
-                <a href="{{ route('candidates.index') }}" class="btn btn-lg btn-primary btn-gradient">
-                    <span class="icon-[tabler--file-arrow-left] size-5"></span>
-                    Back
-                </a>
-            </div>
         </div>
     </div>
 @endsection

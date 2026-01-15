@@ -34,6 +34,12 @@
                             <span class="grow">Candidates</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('courses.index') }}" @class(['inline-flex w-full items-center px-2', 'menu-active' => request()->routeIs('courses*')])>
+                            <span class="icon-[tabler--certificate] size-4.5"></span>
+                            <span class="grow">Courses</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>

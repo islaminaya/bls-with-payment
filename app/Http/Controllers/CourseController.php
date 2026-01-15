@@ -11,17 +11,22 @@ class CourseController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        //
-    }
+public function index()
+{
+    return view('courses.index', [
+        'courses' => Course::query()
+            ->orderBy('created_at', 'desc')
+            ->withCount('candidates')
+            ->paginate(10)
+    ]);
+}
 
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('courses.create');
     }
 
     /**
@@ -29,7 +34,11 @@ class CourseController extends Controller
      */
     public function store(StoreCourseRequest $request)
     {
-        //
+        Course::create($request->validated());
+
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course created successfully');
     }
 
     /**
@@ -37,7 +46,10 @@ class CourseController extends Controller
      */
     public function show(Course $course)
     {
-        //
+        $course->load('candidates');
+        return view('courses.show', [
+            'course' => $course
+        ]);
     }
 
     /**
