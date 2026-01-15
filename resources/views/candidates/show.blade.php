@@ -65,7 +65,7 @@
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ \Carbon\Carbon::parse($course->date)->format('d-m-Y h:i') }}</td>
                                             <td>
-                                                <a href="{{ $course->pivot->receipt_path }}">
+                                                <a href="{{ asset('storage/' . $course->pivot->receipt_path) }}" target="_blank">
                                                     <span class="icon-[tabler--world-download] size-5"></span>
                                                 </a>
                                             </td>

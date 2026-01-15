@@ -23,11 +23,11 @@ class StoreCandidateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:candidates,email'],
-            'phone' => ['required', 'string', 'max:255', 'unique:candidates,phone'],
-            'student_number' => ['required', 'string', 'max:255', 'unique:candidates,student_number'],
-            'major' => ['required', 'string', 'max:255'],
-            'receipt_path' => ['nullable', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:255'],
+            'student_number' => ['required', 'string', 'max:255'],
+            'major' => ['nullable', 'string', 'max:255'],
+            'receipt' => ['nullable', 'file', 'mimes:png,jpg,jpeg,pdf', 'max:2048'],
             'course_id' => ['required', 'exists:courses,id'],
         ];
     }

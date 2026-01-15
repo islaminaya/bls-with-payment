@@ -58,26 +58,5 @@
                 <button type="button" class="btn btn-soft btn-secondary">Cancel</button>
             </div>
         </form>
-
-        <!-- Delete Account Section -->
-        <div class="border-base-content/20 mt-8 border-t pt-8">
-            <h5 class="text-base-content text-lg font-medium">Delete Account</h5>
-            <div class="mt-4">
-                <div class="alert alert-soft alert-warning mb-4 border-0" role="alert">
-                    <h5 class="text-lg font-medium">Are you sure you want to delete your account?</h5>
-                    <p>Once you delete your account, there is no going back. Please be certain.</p>
-                </div>
-                <form method="POST" action="{{ route('settings.profile.destroy') }}"
-                      onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
-                    @csrf
-                    @method('DELETE')
-                    <div class="mb-4 flex items-center gap-2">
-                        <input type="checkbox" class="checkbox checkbox-primary checkbox-sm" id="checkboxPrimary" />
-                        <label class="label-text text-base" for="checkboxPrimary">I confirm my account deactivation</label>
-                    </div>
-                    <button type="submit" class="btn btn-error">Deactivate Account</button>
-                </form>
-            </div>
-        </div>
     </x-layouts.settings>
 @endsection

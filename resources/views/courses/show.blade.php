@@ -51,7 +51,7 @@
                                     <td>{{ $candidate->phone }}</td>
                                     <td>{{ $candidate->created_at->format('F j, Y') }}</td>
                                     <td>
-                                        <a href="{{ route('candidates.show', $candidate) }}" class="btn btn-circle btn-text btn-sm"
+                                        <a href="{{ asset('storage/' . $candidate->pivot->receipt_path) }}" target="_blank" class="btn btn-circle btn-text btn-sm"
                                             aria-label="Edit candidate">
                                             <span class="icon-[tabler--world-download] size-5"></span>
                                         </a>

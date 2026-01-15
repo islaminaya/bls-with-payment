@@ -51,7 +51,7 @@ class LoginController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/login');
     }
 
     protected function ensureIsNotRateLimited(Request $request): void
