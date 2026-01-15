@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreCandidateRequest;
-use App\Models\Candidate;
-use App\Models\Course;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
+use App\Models\Course;
+use App\Models\Candidate;
+use Illuminate\View\View;
+use Illuminate\Validation\Rules;
+use App\Mail\CandidateRegistered;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Auth\Events\Registered;
+use App\Http\Requests\StoreCandidateRequest;
 
 class RegistrationController extends Controller
 {
@@ -37,16 +39,18 @@ class RegistrationController extends Controller
             'major' => $request->input('major'),
         ]);
 
-        if ($request->hasFile('receipt')) {
-            $path = $request->file('receipt')->store('receipts');
-            $candidate->courses()->attach(
-                $request->input('course_id'), 
-                ['receipt_path' => $path]
-            );
-        }else{
-            $candidate->courses()->attach($request->input('course_id'));
-        }
-        // event(new Registered(($user = User::create($validated))));
+        $path = $request->file('receipt')->store('receipts');
+        $candidate->courses()->attach(
+            $request->input('course_id'), 
+            ['receipt_path' => $path]
+        );
+
+        $course = $candidate->courses()
+            ->where('course_id', $request->input('course_id'))
+            ->orderBy('created_at', 'desc')
+            ->first();
+
+        Mail::to($candidate->email)->send(new CandidateRegistered($course, $candidate));
 
         return redirect(route('thankyou', absolute: false));
     }

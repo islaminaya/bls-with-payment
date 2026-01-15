@@ -27,7 +27,7 @@ class StoreCandidateRequest extends FormRequest
             'phone' => ['required', 'string', 'max:255'],
             'student_number' => ['required', 'string', 'max:255'],
             'major' => ['nullable', 'string', 'max:255'],
-            'receipt' => ['nullable', 'file', 'mimes:png,jpg,jpeg,pdf', 'max:2048'],
+            'receipt' => ['required', 'file', 'mimes:png,jpg,jpeg,pdf', 'max:2048'],
             'course_id' => ['required', 'exists:courses,id'],
         ];
     }

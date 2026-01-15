@@ -24,7 +24,7 @@ class Candidate extends Model
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class)
-            ->withPivot('id', 'receipt_path')
+            ->withPivot('id', 'receipt_path', 'created_at', 'updated_at')
             ->using(CandidateCourse::class);
     }
 }

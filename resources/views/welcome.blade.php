@@ -80,7 +80,10 @@
                     <h3 class="text-base-content mb-1.5 text-2xl font-semibold">Register</h3>
                 </div>
                 <div class="space-y-4">
-                    <form class="mb-4 space-y-4" action="{{ route('register') }}" method="POST" enctype="multipart/form-data">
+                    <form class="mb-4 space-y-4" action="{{ route('register') }}" method="POST"
+                        enctype="multipart/form-data"
+                        onsubmit="handleSubmit()"
+                    >
                         @csrf
                         <div>
                             <label class="label-text" for="name">Name*</label>
@@ -135,7 +138,8 @@
                                 aria-label="Pilled select">
                                 <option value="">Select the suitable date</option>
                                 @foreach ($courses as $course)
-                                    <option value="{{ $course->id }}" @selected(old('course_id') == $course->id)>{{ $course->date }}</option>
+                                    <option value="{{ $course->id }}" @selected(old('course_id') == $course->id)>
+                                        {{ $course->date }}</option>
                                 @endforeach
                             </select>
                             <label class="select-floating-label" for="selectFloatingPilled">Select the suitable date</label>
@@ -150,7 +154,14 @@
                                 <span class="text-error text-sm mt-1">{{ $message }}</span>
                             @enderror
                         </div>
-                        <button class="btn btn-lg btn-primary btn-gradient btn-block" type="submit">Register </button>
+                        <button 
+                            class="btn btn-lg btn-primary btn-gradient btn-block" 
+                            type="submit"
+                            id="registerBtn"
+                            >
+                            <span id="btnText">Register</span>
+                            <span id="btnSpinner" class="hidden"><span class="loading loading-spinner"></span>  Sending ...</span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -160,5 +171,16 @@
         document.getElementById('student_number').addEventListener('input', function (e) {
             e.target.value = e.target.value.replace(/[^0-9]/g, '');
         });
+
+        function handleSubmit() {
+            const btn = document.getElementById('registerBtn');
+            const text = document.getElementById('btnText');
+            const spinner = document.getElementById('btnSpinner');
+
+            btn.disabled = true;
+            text.classList.add('hidden');
+            spinner.classList.remove('hidden');
+        }
+
     </script>
 @endsection

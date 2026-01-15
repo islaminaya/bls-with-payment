@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('candidate_id')->constrained('candidates');
             $table->foreignId('course_id')->constrained('courses');
             $table->string('receipt_path')->nullable();
+            $table->timestamps();
         });
     }
 
