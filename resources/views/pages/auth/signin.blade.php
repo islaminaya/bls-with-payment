@@ -28,9 +28,9 @@
             </div>
             <div class="bg-base-100 shadow-base-300/20 z-1 w-full space-y-6 rounded-xl p-6 shadow-md sm:max-w-md lg:p-8">
                 <div class="flex justify-center gap-3">
-                    <a href="{{ url('/') }}" class="flex flex-col justify-center items-center gap-3">
+                    <a href="{{ url('/admin') }}" class="flex flex-col justify-center items-center gap-3">
                         <span class="text-primary">
-                            <img src="https://csmonline.net/assets/img/logo.png" alt="" class="size-8">
+                            <img src="{{ asset('images/logo.png') }}" alt="logo" class="size-8">
                         </span>
                         <h2 class="text-base-content text-xl font-bold">Inaya {{ config('app.name', 'Laravel') }}</h2>
                     </a>
