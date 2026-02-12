@@ -121,6 +121,10 @@
                             <span id="btnSpinner" class="hidden"><span class="loading loading-spinner"></span>  Sending ...</span>
                         </button>
                     </form>
+                    <a href="{{ route('pay.create') }}">
+                        <button class="btn btn-lg btn-primary btn-gradient btn-block" >Pay</button>
+                    </a>
+
                 </div>
             </div>
         </div>
